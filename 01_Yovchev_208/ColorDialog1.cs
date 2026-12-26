@@ -1,218 +1,129 @@
 // created on 06.09.2002 at 09:16
 using System;
-using System.Windows.Forms;
 using System.Drawing;
+using System.Windows.Forms;
 
 namespace _01_Yovchev_208
 {
-
-public class ColorPaletteDialog : Form
-{		
-	byte max = 40;	
-	Panel[] panel = new Panel[40];	
-	
-	Color[] color = new Color[40]
-	{
-		//row 1
-		Color.FromArgb(0,0,0), Color.FromArgb(153,51,0), Color.FromArgb(51,51,0), Color.FromArgb(0,51,0),
-		Color.FromArgb(0,51,102), Color.FromArgb(0,0,128), Color.FromArgb(51,51,153), Color.FromArgb(51,51,51),
-		
-		//row 2
-		Color.FromArgb(128,0,0), Color.FromArgb(255,102,0), Color.FromArgb(128,128,0), Color.FromArgb(0,128,0),
-		Color.FromArgb(0,128,128), Color.FromArgb(0,0,255), Color.FromArgb(102,102,153), Color.FromArgb(128,128,128),
-		
-		//row 3
-		Color.FromArgb(255,0,0), Color.FromArgb(255,153,0), Color.FromArgb(153,204,0), Color.FromArgb(51,153,102),
-		Color.FromArgb(51,204,204), Color.FromArgb(51,102,255), Color.FromArgb(128,0,128), Color.FromArgb(153,153,153),
-		
-		//row 4
-		Color.FromArgb(255,0,255), Color.FromArgb(255,204,0), Color.FromArgb(255,255,0), Color.FromArgb(0,255,0),
-		Color.FromArgb(0,255,255), Color.FromArgb(0,204,255), Color.FromArgb(153,51,102), Color.FromArgb(192,192,192),
-		
-		//row 5
-		Color.FromArgb(255,153,204), Color.FromArgb(255,204,153), Color.FromArgb(255,255,153), Color.FromArgb(204,255,204),
-		Color.FromArgb(204,255,255), Color.FromArgb(153,204,255), Color.FromArgb(204,153,255), Color.FromArgb(255,255,255)						
-	};	
-	
-	string[] colorName = new string[40]
-	{
-		"Black", "Brown", "Olive Green", "Dark Green", "Dark Teal", "Dark Blue", "Indigo", "Gray-80%",
-		"Dark Red", "Orange", "Dark Yellow", "Green", "Teal", "Blue", "Blue-Gray", "Gray-50%",
-		"Red", "Light Orange", "Lime", "Sea Green", "Aqua", "Light Blue", "Violet", "Gray-40%",
-		"Pink", "Gold", "Yellow", "Bright Green", "Turquoise", "Sky Blue", "Plum", "Gray-25%",
-		"Rose", "Tan", "Light Yellow", "Light Green", "Light Turquoise", "Pale Blue", "Lavender", "White"
-	};	
-	
-	Button moreColorsButton = new Button();
-	Button cancelButton = new Button();
-	Color selectedColor;
-	
-	public ColorPaletteDialog(int x, int y)
-	{
-		Size = new Size(158, 132);					
-		FormBorderStyle = FormBorderStyle.FixedDialog;	
-		MinimizeBox = MaximizeBox = ControlBox = false;				
-		ShowInTaskbar = false;					
-		CenterToScreen();	
-		Location = new Point(x, y);	
-		
-		BuildPalette();						
-
-		moreColorsButton.Text = "More colors ...";			
-		moreColorsButton.Size = new Size(142, 22);
-		moreColorsButton.Location = new Point(5, 99);		
-		moreColorsButton.Click += new EventHandler(moreColorsButton_Click);		
-		moreColorsButton.FlatStyle = FlatStyle.Popup;
-		Controls.Add(moreColorsButton);	
-		
-		//"invisible" button to cancel at Escape
-		cancelButton.Size = new Size(5, 5);
-		cancelButton.Location = new Point(-10, -10);		
-		cancelButton.Click += new EventHandler(cancelButton_Click);				
-		Controls.Add(cancelButton);	
-		cancelButton.TabIndex = 0;
-		cancelButton.DialogResult = DialogResult.Cancel;
-		this.CancelButton = cancelButton;
-	}
-	
-	public Color Color
-	{
-		get {return selectedColor;}
-	}
-	
-	void BuildPalette()
-	{
-		byte pwidth = 16;
-		byte pheight = 16;
-		byte pdistance = 2;		
-		byte border = 5;		
-		int x = border, y = border;	
-		ToolTip toolTip = new ToolTip();		
-		
-		for(int i = 0; i < max; i++)
-		{
-			panel[i] = new Panel();			
-			panel[i].Height = pwidth;
-			panel[i].Width = pheight;			
-			panel[i].Location = new Point(x, y);
-			toolTip.SetToolTip(panel[i], colorName[i]);
-					
-			this.Controls.Add(panel[i]);			
-			
-			if(x < ( 7 * (pwidth + pdistance)))
-				x += pwidth + pdistance;
-			else
-			{
-				x = border;
-				y += pheight + pdistance;
-			}	
-				
-			panel[i].BackColor = color[i];
-			panel[i].MouseEnter += new EventHandler(OnMouseEnterPanel);
-			panel[i].MouseLeave += new EventHandler(OnMouseLeavePanel);			
-			panel[i].MouseDown += new MouseEventHandler(OnMouseDownPanel);			
-			panel[i].MouseUp += new MouseEventHandler(OnMouseUpPanel);						
-			panel[i].Paint += new PaintEventHandler(OnPanelPaint);						
-		}
-	}
-	
-	void moreColorsButton_Click(object sender, System.EventArgs e)
-    {    
-    	ColorDialog colDialog = new ColorDialog();
-    	colDialog.FullOpen = true;
-    	if(colDialog.ShowDialog() == DialogResult.OK)    	
-    	{
-            selectedColor = colDialog.Color;
-    		DialogResult = DialogResult.OK;
-    	}
-    	colDialog.Dispose();
-    	
-    	Close();
-    }
-    
-    void cancelButton_Click(object sender, System.EventArgs e)
-    {        	
-    	Close();
-    }
-		
-	void OnMouseEnterPanel(object sender, EventArgs e)
-	{			
-		DrawPanel(sender, 1);
-	}
-	
-	void OnMouseLeavePanel(object sender, EventArgs e)
-	{			
-		DrawPanel(sender, 0);	
-	}	
-	
-	void OnMouseDownPanel(object sender, MouseEventArgs e)
-	{				
-		DrawPanel(sender, 2);				
-	}
-	
-	void OnMouseUpPanel(object sender, MouseEventArgs e)
-	{			
-		Panel panel = (Panel)sender;		
-		selectedColor = panel.BackColor;
-		DialogResult = DialogResult.OK;
-		Close();
-	}
-	
-	void DrawPanel(object sender, byte state)
-	{		
-		Panel panel = (Panel)sender;			
-		
-		Graphics g = panel.CreateGraphics();
-		
-		Pen pen1, pen2;
-		
-		if(state == 1) 		//mouse over
-		{
-			pen1 = new Pen( SystemColors.ControlLightLight ); 				
-			pen2 = new Pen( SystemColors. ControlDarkDark);		
-		}
-		else if(state == 2)	//clicked
-		{
-			pen1 = new Pen( SystemColors.ControlDarkDark ); 				
-			pen2 = new Pen( SystemColors.ControlLightLight );						
-		}
-		else				//neutral
-		{
-			pen1 = new Pen( SystemColors.ControlDark ); 				
-			pen2 = new Pen( SystemColors.ControlDark );
-			
-		}	
-		
-		Rectangle r = panel.ClientRectangle;
-		Point p1 = new Point( r.Left, r.Top ); 				//top left
-		Point p2 = new Point( r.Right -1, r.Top );			//top right
-		Point p3 = new Point( r.Left, r.Bottom -1 );		//bottom left
-		Point p4 = new Point( r.Right -1, r.Bottom -1 );	//bottom right
-		
-		g.DrawLine( pen1, p1, p2 ); 		
-		g.DrawLine( pen1, p1, p3 ); 		
-		g.DrawLine( pen2, p2, p4 ); 		
-		g.DrawLine( pen2, p3, p4 ); 				
-	}
-	
-	void OnPanelPaint(Object sender, PaintEventArgs e)
-	{					
-		DrawPanel(sender, 0);		
-	}
-
-    private void InitializeComponent()
+    public class ColorPaletteDialog : Form
     {
-            this.SuspendLayout();
-            // 
-            // ColorPaletteDialog
-            // 
-            this.ClientSize = new System.Drawing.Size(283, 262);
-            this.Name = "ColorPaletteDialog";
-            this.Opacity = 0.95D;
-            this.ResumeLayout(false);
+        private static readonly Color[] Colors =
+        {
+            Color.FromArgb(0,0,0), Color.FromArgb(153,51,0), Color.FromArgb(51,51,0), Color.FromArgb(0,51,0),
+            Color.FromArgb(0,51,102), Color.FromArgb(0,0,128), Color.FromArgb(51,51,153), Color.FromArgb(51,51,51),
 
-    } 
+            Color.FromArgb(128,0,0), Color.FromArgb(255,102,0), Color.FromArgb(128,128,0), Color.FromArgb(0,128,0),
+            Color.FromArgb(0,128,128), Color.FromArgb(0,0,255), Color.FromArgb(102,102,153), Color.FromArgb(128,128,128),
+
+            Color.FromArgb(255,0,0), Color.FromArgb(255,153,0), Color.FromArgb(153,204,0), Color.FromArgb(51,153,102),
+            Color.FromArgb(51,204,204), Color.FromArgb(51,102,255), Color.FromArgb(128,0,128), Color.FromArgb(153,153,153),
+
+            Color.FromArgb(255,0,255), Color.FromArgb(255,204,0), Color.FromArgb(255,255,0), Color.FromArgb(0,255,0),
+            Color.FromArgb(0,255,255), Color.FromArgb(0,204,255), Color.FromArgb(153,51,102), Color.FromArgb(192,192,192),
+
+            Color.FromArgb(255,153,204), Color.FromArgb(255,204,153), Color.FromArgb(255,255,153), Color.FromArgb(204,255,204),
+            Color.FromArgb(204,255,255), Color.FromArgb(153,204,255), Color.FromArgb(204,153,255), Color.FromArgb(255,255,255)
+        };
+
+        private static readonly string[] ColorNames =
+        {
+            "Black", "Brown", "Olive Green", "Dark Green", "Dark Teal", "Dark Blue", "Indigo", "Gray-80%",
+            "Dark Red", "Orange", "Dark Yellow", "Green", "Teal", "Blue", "Blue-Gray", "Gray-50%",
+            "Red", "Light Orange", "Lime", "Sea Green", "Aqua", "Light Blue", "Violet", "Gray-40%",
+            "Pink", "Gold", "Yellow", "Bright Green", "Turquoise", "Sky Blue", "Plum", "Gray-25%",
+            "Rose", "Tan", "Light Yellow", "Light Green", "Light Turquoise", "Pale Blue", "Lavender", "White"
+        };
+
+        private readonly ToolTip toolTip = new ToolTip();
+        private readonly Point anchor;
+        private Color selectedColor;
+
+        public Color Color => selectedColor;
+
+        public ColorPaletteDialog(int x, int y, Color initialColor = default)
+        {
+            selectedColor = initialColor;
+            anchor = new Point(x, y);
+            StartPosition = FormStartPosition.Manual;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MinimizeBox = MaximizeBox = false;
+            ShowInTaskbar = false;
+            Text = "Choose color";
+            AutoScaleDimensions = new SizeF(96F, 96F);
+            AutoScaleMode = AutoScaleMode.Dpi;
+            ClientSize = new Size(184, 152);
+
+            for (int i = 0; i < Colors.Length; i++)
+            {
+                var swatch = new Button
+                {
+                    BackColor = Colors[i],
+                    UseVisualStyleBackColor = false,
+                    Location = new Point(5 + i % 8 * 22, 5 + i / 8 * 22),
+                    Size = new Size(20, 20),
+                    FlatStyle = FlatStyle.Flat,
+                    AccessibleName = ColorNames[i],
+                    TabIndex = i
+                };
+                swatch.FlatAppearance.BorderColor = SystemColors.ControlDark;
+                swatch.FlatAppearance.MouseOverBackColor = Colors[i];
+                swatch.Click += SelectColor;
+                toolTip.SetToolTip(swatch, ColorNames[i]);
+                Controls.Add(swatch);
+            }
+
+            var moreColors = new Button
+            {
+                Text = "More colors...",
+                Size = new Size(106, 28),
+                Location = new Point(5, 118),
+                TabIndex = Colors.Length
+            };
+            moreColors.Click += MoreColors_Click;
+            Controls.Add(moreColors);
+
+            var cancel = new Button
+            {
+                Text = "Cancel",
+                Size = new Size(63, 28),
+                Location = new Point(116, 118),
+                TabIndex = Colors.Length + 1,
+                DialogResult = DialogResult.Cancel
+            };
+            Controls.Add(cancel);
+            CancelButton = cancel;
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            Rectangle area = Screen.FromPoint(anchor).WorkingArea;
+            Location = new Point(
+                Math.Clamp(anchor.X, area.Left, Math.Max(area.Left, area.Right - Width)),
+                Math.Clamp(anchor.Y, area.Top, Math.Max(area.Top, area.Bottom - Height)));
+        }
+
+        private void SelectColor(object sender, EventArgs e)
+        {
+            selectedColor = ((Button)sender).BackColor;
+            DialogResult = DialogResult.OK;
+        }
+
+        private void MoreColors_Click(object sender, EventArgs e)
+        {
+            using var dialog = new ColorDialog { FullOpen = true, Color = selectedColor };
+            if (dialog.ShowDialog(this) == DialogResult.OK)
+            {
+                selectedColor = dialog.Color;
+                DialogResult = DialogResult.OK;
+            }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                toolTip.Dispose();
+            base.Dispose(disposing);
+        }
+    }
 }
-
-}
-

@@ -1,4 +1,4 @@
-﻿namespace _01_Yovchev_208
+namespace _01_Yovchev_208
 {
     partial class ShapesOptions
     {
@@ -36,6 +36,8 @@
             this.button2 = new System.Windows.Forms.Button();
             this.button1 = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
+            this.centerYLabel = new System.Windows.Forms.Label();
+            this.centerZLabel = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.xcoor)).BeginInit();
@@ -47,113 +49,53 @@
             // 
             // xcoor
             // 
-            this.xcoor.Location = new System.Drawing.Point(140, 11);
-            this.xcoor.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.xcoor.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.xcoor.AccessibleName = "Center X";
+            this.xcoor.Location = new System.Drawing.Point(115, 11);
+            this.xcoor.Maximum = Point3D.Limit;
+            this.xcoor.Minimum = -Point3D.Limit;
             this.xcoor.Name = "xcoor";
-            this.xcoor.Size = new System.Drawing.Size(65, 20);
+            this.xcoor.Size = new System.Drawing.Size(90, 20);
             this.xcoor.TabIndex = 0;
-            this.xcoor.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
             // 
             // ycoor
             // 
-            this.ycoor.Location = new System.Drawing.Point(140, 37);
-            this.ycoor.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.ycoor.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.ycoor.AccessibleName = "Center Y";
+            this.ycoor.Location = new System.Drawing.Point(115, 37);
+            this.ycoor.Maximum = Point3D.Limit;
+            this.ycoor.Minimum = -Point3D.Limit;
             this.ycoor.Name = "ycoor";
-            this.ycoor.Size = new System.Drawing.Size(65, 20);
+            this.ycoor.Size = new System.Drawing.Size(90, 20);
             this.ycoor.TabIndex = 1;
-            this.ycoor.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
             // 
             // zcoor
             // 
-            this.zcoor.Location = new System.Drawing.Point(140, 63);
-            this.zcoor.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.zcoor.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.zcoor.AccessibleName = "Center Z";
+            this.zcoor.Location = new System.Drawing.Point(115, 63);
+            this.zcoor.Maximum = Point3D.Limit;
+            this.zcoor.Minimum = -Point3D.Limit;
             this.zcoor.Name = "zcoor";
-            this.zcoor.Size = new System.Drawing.Size(65, 20);
+            this.zcoor.Size = new System.Drawing.Size(90, 20);
             this.zcoor.TabIndex = 2;
-            this.zcoor.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
             // 
             // radius
             // 
-            this.radius.Location = new System.Drawing.Point(140, 89);
-            this.radius.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.radius.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.radius.AccessibleName = "Radius";
+            this.radius.Location = new System.Drawing.Point(115, 89);
+            this.radius.Maximum = Point3D.Limit;
+            this.radius.Minimum = 1;
             this.radius.Name = "radius";
-            this.radius.Size = new System.Drawing.Size(65, 20);
+            this.radius.Size = new System.Drawing.Size(90, 20);
             this.radius.TabIndex = 3;
-            this.radius.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
             // 
             // height
             // 
-            this.height.Location = new System.Drawing.Point(140, 115);
-            this.height.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.height.Minimum = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
+            this.height.AccessibleName = "Height";
+            this.height.Location = new System.Drawing.Point(115, 115);
+            this.height.Maximum = Point3D.Limit;
+            this.height.Minimum = 1;
             this.height.Name = "height";
-            this.height.Size = new System.Drawing.Size(65, 20);
+            this.height.Size = new System.Drawing.Size(90, 20);
             this.height.TabIndex = 4;
-            this.height.Value = new decimal(new int[] {
-            10,
-            0,
-            0,
-            0});
             // 
             // button2
             // 
@@ -161,7 +103,7 @@
             this.button2.Location = new System.Drawing.Point(115, 145);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(90, 30);
-            this.button2.TabIndex = 2;
+            this.button2.TabIndex = 6;
             this.button2.Text = "Cancel";
             this.button2.UseVisualStyleBackColor = true;
             // 
@@ -171,19 +113,27 @@
             this.button1.Location = new System.Drawing.Point(16, 145);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(88, 30);
-            this.button1.TabIndex = 1;
-            this.button1.Text = "Ok";
+            this.button1.TabIndex = 5;
+            this.button1.Text = "OK";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
-            this.label1.Location = new System.Drawing.Point(12, 39);
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(204)));
+            this.label1.Location = new System.Drawing.Point(21, 11);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(97, 20);
             this.label1.TabIndex = 22;
-            this.label1.Text = "Center Point";
+            this.label1.Text = "Center X";
+            this.centerYLabel.AutoSize = true;
+            this.centerYLabel.Font = this.label1.Font;
+            this.centerYLabel.Location = new System.Drawing.Point(21, 37);
+            this.centerYLabel.Text = "Center Y";
+            this.centerZLabel.AutoSize = true;
+            this.centerZLabel.Font = this.label1.Font;
+            this.centerZLabel.Location = new System.Drawing.Point(21, 63);
+            this.centerZLabel.Text = "Center Z";
             // 
             // label2
             // 
@@ -215,6 +165,8 @@
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.centerYLabel);
+            this.Controls.Add(this.centerZLabel);
             this.Controls.Add(this.button2);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.height);
@@ -222,6 +174,7 @@
             this.Controls.Add(this.zcoor);
             this.Controls.Add(this.ycoor);
             this.Controls.Add(this.xcoor);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "ShapesOptions";
@@ -230,7 +183,6 @@
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Size Options";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.ShapesOptions_FormClosing);
             ((System.ComponentModel.ISupportInitialize)(this.xcoor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.ycoor)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.zcoor)).EndInit();
@@ -251,8 +203,9 @@
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Button button1;
         private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label centerYLabel;
+        private System.Windows.Forms.Label centerZLabel;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
-        public MyShapes shape;
     }
 }

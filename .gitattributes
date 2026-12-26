@@ -1,0 +1,6 @@
+# The original Visual Studio files contain CRLF line endings in the repository.
+*.cs whitespace=cr-at-eol
+*.csproj whitespace=cr-at-eol
+*.sln whitespace=cr-at-eol
+*.resx whitespace=cr-at-eol
+tests/legacy.my3d binary

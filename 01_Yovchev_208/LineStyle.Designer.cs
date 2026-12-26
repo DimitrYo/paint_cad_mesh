@@ -1,4 +1,3 @@
-﻿using System.Drawing;
 namespace _01_Yovchev_208
 {
     partial class LineStyle
@@ -68,7 +67,7 @@ namespace _01_Yovchev_208
             this.solidradio.TabStop = true;
             this.solidradio.Text = "Solid";
             this.solidradio.UseVisualStyleBackColor = true;
-            this.solidradio.CheckedChanged += new System.EventHandler(this.solidradio_CheckedChanged);
+            this.solidradio.CheckedChanged += new System.EventHandler(this.Style_Changed);
             // 
             // dotradio
             // 
@@ -80,7 +79,7 @@ namespace _01_Yovchev_208
             this.dotradio.TabStop = true;
             this.dotradio.Text = "Dot";
             this.dotradio.UseVisualStyleBackColor = true;
-            this.dotradio.CheckedChanged += new System.EventHandler(this.dotradio_CheckedChanged);
+            this.dotradio.CheckedChanged += new System.EventHandler(this.Style_Changed);
             // 
             // dashradio
             // 
@@ -92,7 +91,7 @@ namespace _01_Yovchev_208
             this.dashradio.TabStop = true;
             this.dashradio.Text = "Dash";
             this.dashradio.UseVisualStyleBackColor = true;
-            this.dashradio.CheckedChanged += new System.EventHandler(this.dashradio_CheckedChanged);
+            this.dashradio.CheckedChanged += new System.EventHandler(this.Style_Changed);
             // 
             // dashdotradio
             // 
@@ -104,7 +103,7 @@ namespace _01_Yovchev_208
             this.dashdotradio.TabStop = true;
             this.dashdotradio.Text = "DashDot";
             this.dashdotradio.UseVisualStyleBackColor = true;
-            this.dashdotradio.CheckedChanged += new System.EventHandler(this.dashdotradio_CheckedChanged);
+            this.dashdotradio.CheckedChanged += new System.EventHandler(this.Style_Changed);
             // 
             // button2
             // 
@@ -131,7 +130,7 @@ namespace _01_Yovchev_208
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(119, 30);
             this.button1.TabIndex = 18;
-            this.button1.Text = "Ok";
+            this.button1.Text = "OK";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // label1
@@ -174,10 +173,11 @@ namespace _01_Yovchev_208
             0,
             0,
             0});
-            this.line_width.ValueChanged += new System.EventHandler(this.line_width_ValueChanged);
+            this.line_width.ValueChanged += new System.EventHandler(this.Style_Changed);
             // 
             // button3
             // 
+            this.button3.AccessibleName = "Line color";
             this.button3.BackColor = System.Drawing.SystemColors.Control;
             this.button3.CenterColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(233)))), ((int)(((byte)(57)))));
             this.button3.Location = new System.Drawing.Point(72, 156);
@@ -189,6 +189,8 @@ namespace _01_Yovchev_208
             // 
             // LineStyle
             // 
+            this.AcceptButton = this.button1;
+            this.CancelButton = this.button2;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(277, 192);
@@ -200,14 +202,15 @@ namespace _01_Yovchev_208
             this.Controls.Add(this.button2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.button1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "LineStyle";
             this.ShowInTaskbar = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "LineStyle";
-            this.Paint += new System.Windows.Forms.PaintEventHandler(this.LineStyle_Paint);
+            this.Text = "Line Style";
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.Preview_Paint);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.line_width)).EndInit();
@@ -230,6 +233,5 @@ namespace _01_Yovchev_208
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label;
         private System.Windows.Forms.NumericUpDown line_width;
-        public Pen pen;
     }
 }

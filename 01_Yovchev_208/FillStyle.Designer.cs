@@ -1,4 +1,3 @@
-﻿using System.Drawing;
 namespace _01_Yovchev_208
 {
     partial class FillStyle
@@ -61,9 +60,9 @@ namespace _01_Yovchev_208
             this.hatchbrushradio.Size = new System.Drawing.Size(81, 17);
             this.hatchbrushradio.TabIndex = 6;
             this.hatchbrushradio.TabStop = true;
-            this.hatchbrushradio.Text = "HatchBrush";
+            this.hatchbrushradio.Text = "Hatch";
             this.hatchbrushradio.UseVisualStyleBackColor = true;
-            this.hatchbrushradio.CheckedChanged += new System.EventHandler(this.hatchbrushradio_CheckedChanged);
+            this.hatchbrushradio.CheckedChanged += new System.EventHandler(this.Style_CheckedChanged);
             // 
             // solidbrushradio
             // 
@@ -73,9 +72,9 @@ namespace _01_Yovchev_208
             this.solidbrushradio.Size = new System.Drawing.Size(75, 17);
             this.solidbrushradio.TabIndex = 4;
             this.solidbrushradio.TabStop = true;
-            this.solidbrushradio.Text = "SolidBrush";
+            this.solidbrushradio.Text = "Solid";
             this.solidbrushradio.UseVisualStyleBackColor = true;
-            this.solidbrushradio.CheckedChanged += new System.EventHandler(this.solidbrushradio_CheckedChanged);
+            this.solidbrushradio.CheckedChanged += new System.EventHandler(this.Style_CheckedChanged);
             // 
             // linearGradient
             // 
@@ -85,9 +84,9 @@ namespace _01_Yovchev_208
             this.linearGradient.Size = new System.Drawing.Size(94, 17);
             this.linearGradient.TabIndex = 5;
             this.linearGradient.TabStop = true;
-            this.linearGradient.Text = "LinearGradient";
+            this.linearGradient.Text = "Gradient";
             this.linearGradient.UseVisualStyleBackColor = true;
-            this.linearGradient.CheckedChanged += new System.EventHandler(this.linearGradient_CheckedChanged_1);
+            this.linearGradient.CheckedChanged += new System.EventHandler(this.Style_CheckedChanged);
             // 
             // button2
             // 
@@ -114,11 +113,12 @@ namespace _01_Yovchev_208
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(119, 30);
             this.button1.TabIndex = 12;
-            this.button1.Text = "Ok";
+            this.button1.Text = "OK";
             this.button1.UseVisualStyleBackColor = true;
             // 
             // button4
             // 
+            this.button4.AccessibleName = "Secondary color";
             this.button4.BackColor = System.Drawing.SystemColors.Control;
             this.button4.CenterColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(233)))), ((int)(((byte)(57)))));
             this.button4.Location = new System.Drawing.Point(15, 169);
@@ -126,10 +126,11 @@ namespace _01_Yovchev_208
             this.button4.Size = new System.Drawing.Size(97, 21);
             this.button4.TabIndex = 15;
             this.button4.UseVisualStyleBackColor = false;
-            this.button4.Click += new System.EventHandler(this.button4_Click);
+            this.button4.Click += new System.EventHandler(this.Color_Click);
             // 
             // button3
             // 
+            this.button3.AccessibleName = "Primary color";
             this.button3.BackColor = System.Drawing.SystemColors.Control;
             this.button3.CenterColor = System.Drawing.Color.FromArgb(((int)(((byte)(48)))), ((int)(((byte)(233)))), ((int)(((byte)(57)))));
             this.button3.Location = new System.Drawing.Point(15, 132);
@@ -137,7 +138,7 @@ namespace _01_Yovchev_208
             this.button3.Size = new System.Drawing.Size(97, 21);
             this.button3.TabIndex = 14;
             this.button3.UseVisualStyleBackColor = false;
-            this.button3.Click += new System.EventHandler(this.button3_Click);
+            this.button3.Click += new System.EventHandler(this.Color_Click);
             // 
             // FillStyle
             // 
@@ -152,6 +153,7 @@ namespace _01_Yovchev_208
             this.Controls.Add(this.button2);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.button1);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "FillStyle";
@@ -159,8 +161,8 @@ namespace _01_Yovchev_208
             this.ShowInTaskbar = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "FillStyle";
-            this.Paint += new System.Windows.Forms.PaintEventHandler(this.FillStyle_Paint);
+            this.Text = "Fill Style";
+            this.panel1.Paint += new System.Windows.Forms.PaintEventHandler(this.Preview_Paint);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -178,7 +180,5 @@ namespace _01_Yovchev_208
         private System.Windows.Forms.Button button2;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.Button button1;
-        public Color firstcolor = Color.White;
-        private Color secondcolor = Color.White;
     }
 }

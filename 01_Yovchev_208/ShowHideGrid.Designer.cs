@@ -1,4 +1,4 @@
-﻿namespace _01_Yovchev_208
+namespace _01_Yovchev_208
 {
     partial class ShowHideGrid
     {
@@ -64,7 +64,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(46, 13);
             this.label1.TabIndex = 9;
-            this.label1.Text = "GridSize";
+            this.label1.Text = "Grid size";
             // 
             // sizecheck
             // 
@@ -93,7 +93,6 @@
             0,
             0,
             0});
-            this.sizecheck.ValueChanged += new System.EventHandler(this.sizecheck_ValueChanged);
             // 
             // lock_gridcheck
             // 
@@ -102,9 +101,8 @@
             this.lock_gridcheck.Name = "lock_gridcheck";
             this.lock_gridcheck.Size = new System.Drawing.Size(72, 17);
             this.lock_gridcheck.TabIndex = 7;
-            this.lock_gridcheck.Text = "Lock Grid";
+            this.lock_gridcheck.Text = "Snap to grid";
             this.lock_gridcheck.UseVisualStyleBackColor = true;
-            this.lock_gridcheck.CheckedChanged += new System.EventHandler(this.lock_grid_CheckedChanged);
             // 
             // showhidecheck
             // 
@@ -113,7 +111,7 @@
             this.showhidecheck.Name = "showhidecheck";
             this.showhidecheck.Size = new System.Drawing.Size(102, 17);
             this.showhidecheck.TabIndex = 6;
-            this.showhidecheck.Text = "Show\\Hide Grid";
+            this.showhidecheck.Text = "Show grid";
             this.showhidecheck.UseVisualStyleBackColor = true;
             this.showhidecheck.CheckedChanged += new System.EventHandler(this.showhidecheck_CheckedChanged);
             // 
@@ -137,7 +135,7 @@
             this.ShowInTaskbar = false;
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Hide;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "ShowHideGrid";
+            this.Text = "Grid Settings";
             ((System.ComponentModel.ISupportInitialize)(this.sizecheck)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();

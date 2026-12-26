@@ -1,97 +1,62 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
 using System.Drawing.Drawing2D;
+using System.Windows.Forms;
+
 namespace _01_Yovchev_208
 {
     public partial class LineStyle : Form
     {
-        public LineStyle(Pen pens )
+        // An accepted pen belongs to the caller. Editing and canceling leave the source intact.
+        public Pen pen;
+
+        public LineStyle(Pen current)
         {
             InitializeComponent();
-            pen = pens;
-            button3.CenterColor = pen.Color;
-            switch (pen.DashStyle)
+            button3.CenterColor = current.Color;
+            line_width.Value = Math.Clamp((decimal)current.Width, line_width.Minimum, line_width.Maximum);
+            RadioButton selected = current.DashStyle switch
             {
-                case DashStyle.Dash:
-                    {
-                        dashradio.Checked = true; 
-                    } break;
-                case DashStyle.DashDot:
-                    {
-                        dashdotradio.Checked = true;
-                    }break;
-                case DashStyle.Solid:
-                    {
-                        solidradio.Checked = true;
-                    } break;
-                case DashStyle.Dot:
-                    {
-                        dotradio.Checked = true;
-                    }break;
-            }
+                DashStyle.Dash => dashradio,
+                DashStyle.DashDot => dashdotradio,
+                DashStyle.Dot => dotradio,
+                _ => solidradio
+            };
+            selected.Checked = true;
         }
 
-        private void line_width_ValueChanged(object sender, EventArgs e)
+        private Pen CreatePen()
         {
-            pen.Width = (float)line_width.Value;
+            return new Pen(button3.CenterColor, (float)line_width.Value)
+            {
+                DashStyle = dashradio.Checked ? DashStyle.Dash :
+                            dashdotradio.Checked ? DashStyle.DashDot :
+                            dotradio.Checked ? DashStyle.Dot : DashStyle.Solid
+            };
         }
 
-        private void LineStyle_Paint(object sender, PaintEventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            Graphics g = this.panel1.CreateGraphics();
-            g.Clear(Color.White);
-            g.DrawLine(pen, 0, 0, panel1.Width, panel1.Height);
-            g.Dispose();
+            base.OnFormClosing(e);
+            if (!e.Cancel && DialogResult == DialogResult.OK)
+                pen = CreatePen();
+        }
+
+        private void Preview_Paint(object sender, PaintEventArgs e)
+        {
+            using var preview = CreatePen();
+            e.Graphics.DrawLine(preview, 0, 0, panel1.ClientSize.Width, panel1.ClientSize.Height);
+        }
+
+        private void Style_Changed(object sender, EventArgs e)
+        {
+            panel1.Invalidate();
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            ColorButton callingButton = (ColorButton)sender;
-            Point p = new Point(callingButton.Left, callingButton.Top + callingButton.Height);
-            p = PointToScreen(p);
-            ColorPaletteDialog clDlg = new ColorPaletteDialog(p.X, p.Y);
-            clDlg.ShowDialog();
-            if (clDlg.DialogResult == DialogResult.OK)
-            {
-                pen.Color = clDlg.Color;
-                callingButton.CenterColor = pen.Color;
-            }
-            Invalidate();
-            clDlg.Dispose();
-        }
-
-        private void solidradio_CheckedChanged(object sender, EventArgs e)
-        {
-            if (solidradio.Checked)
-                pen.DashStyle = DashStyle.Solid;
-            Invalidate();
-        }
-
-        private void dotradio_CheckedChanged(object sender, EventArgs e)
-        {
-            if (dotradio.Checked)
-                pen.DashStyle = DashStyle.Dot;
-            Invalidate();
-        }
-
-        private void dashdotradio_CheckedChanged(object sender, EventArgs e)
-        {
-            if (dashdotradio.Checked)
-                pen.DashStyle = DashStyle.DashDot;
-            Invalidate();
-        }
-
-        private void dashradio_CheckedChanged(object sender, EventArgs e)
-        {
-            if (dashradio.Checked)
-                pen.DashStyle = DashStyle.Dash;
-            Invalidate();
+            button3.ChooseColor();
+            panel1.Invalidate();
         }
     }
 }

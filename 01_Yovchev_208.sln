@@ -1,20 +1,31 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 11.00
-# Visual Studio 2010
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "01_Yovchev_208", "01_Yovchev_208\01_Yovchev_208.csproj", "{6B0815F2-6C23-47D2-BADB-500AB1985C39}"
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "01_Yovchev_208", "01_Yovchev_208\01_Yovchev_208.csproj", "{6B0815F2-6C23-47D2-BADB-500AB1985C39}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PaintCadMesh.Tests", "tests\PaintCadMesh.Tests.csproj", "{DAACDEBA-AE65-4451-93E7-8A99CBC3D253}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
-		Debug|x86 = Debug|x86
-		Release|x86 = Release|x86
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Debug|x86.ActiveCfg = Debug|x86
-		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Debug|x86.Build.0 = Debug|x86
-		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Release|x86.ActiveCfg = Release|x86
-		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Release|x86.Build.0 = Release|x86
+		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B0815F2-6C23-47D2-BADB-500AB1985C39}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAACDEBA-AE65-4451-93E7-8A99CBC3D253}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAACDEBA-AE65-4451-93E7-8A99CBC3D253}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAACDEBA-AE65-4451-93E7-8A99CBC3D253}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAACDEBA-AE65-4451-93E7-8A99CBC3D253}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{DAACDEBA-AE65-4451-93E7-8A99CBC3D253} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 EndGlobal

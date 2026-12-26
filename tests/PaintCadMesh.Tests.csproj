@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\01_Yovchev_208\01_Yovchev_208.csproj" />
+    <None Update="legacy.my3d" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

@@ -1,143 +1,78 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+using System;
 using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Windows.Forms;
 using System.Drawing.Drawing2D;
+using System.Windows.Forms;
+
 namespace _01_Yovchev_208
 {
     public partial class FillStyle : Form
     {
+        private readonly HatchStyle hatchStyle = HatchStyle.LightVertical;
+        public Color firstcolor => button3.CenterColor;
+
+        // The caller owns the accepted brush. Previews are short-lived and independent.
         public Brush brush;
 
-        #region Initialize and PaintEvent and Brush
+        public FillStyle(Brush current) : this(current, allowHatching: true) { }
 
-        public FillStyle(Brush fontbrush)
+        protected FillStyle(Brush current, bool allowHatching)
         {
             InitializeComponent();
-            if (fontbrush is SolidBrush)
+            hatchbrushradio.Visible = allowHatching;
+            button4.CenterColor = Color.White;
+            switch (current)
             {
-                firstcolor = (fontbrush as SolidBrush).Color;
-                solidbrushradio.Checked = true;
-                button4.Visible = false;
-                button3.CenterColor = firstcolor;
-            }
-            else
-                if (fontbrush is LinearGradientBrush)
-                {
-                    firstcolor = (fontbrush as LinearGradientBrush).LinearColors[0];
-                    secondcolor = (fontbrush as LinearGradientBrush).LinearColors[1];
+                case LinearGradientBrush gradient:
+                    Color[] colors = gradient.LinearColors;
+                    button3.CenterColor = colors[0];
+                    button4.CenterColor = colors[1];
                     linearGradient.Checked = true;
-                    button3.CenterColor = firstcolor;
-                    button4.CenterColor = secondcolor;
-                    button4.Visible = true;
-                }
-                else
-                    if (fontbrush is HatchBrush)
-                    {
-                        firstcolor = (fontbrush as HatchBrush).ForegroundColor;
-                        secondcolor = (fontbrush as HatchBrush).BackgroundColor;
-                        linearGradient.Checked = true;
-                        button3.CenterColor = firstcolor;
-                        button4.CenterColor = secondcolor;
-                        button4.Visible = true;
-                    }
-            Invalidate();
-        }
-
-        #endregion
-
-        private void FillStyle_Paint(object sender, PaintEventArgs e)
-        {
-            Graphics g = this.panel1.CreateGraphics();
-            if (solidbrushradio.Checked)
-            {
-                brush = new SolidBrush(firstcolor);
-                g.Clear(firstcolor);
-            }
-            else
-                if (linearGradient.Checked)
-                {
-                    brush = new LinearGradientBrush(new Point(0, 0), new Point(300, 300), firstcolor, secondcolor);
-                    g.FillRectangle(brush, g.ClipBounds);
-                }
-                else
-                    if (hatchbrushradio.Checked)
-                    {
-                        brush = new HatchBrush(HatchStyle.LightVertical, firstcolor, secondcolor);
-                        g.FillRectangle(brush, g.ClipBounds);
-                    }
-            g.Dispose();
-        }
-
-        #region Buttons
-
-        private void solidbrushradio_CheckedChanged(object sender, EventArgs e)
-        {
-            if (solidbrushradio.Checked)
-            {
-                button4.Visible = false;
+                    break;
+                case HatchBrush hatch when allowHatching:
+                    hatchStyle = hatch.HatchStyle;
+                    button3.CenterColor = hatch.ForegroundColor;
+                    button4.CenterColor = hatch.BackgroundColor;
+                    hatchbrushradio.Checked = true;
+                    break;
+                default:
+                    button3.CenterColor = (current as SolidBrush)?.Color ?? Color.White;
+                    solidbrushradio.Checked = true;
+                    break;
             }
         }
 
-        private void linearGradient_CheckedChanged_1(object sender, EventArgs e)
+        private Brush CreateBrush(Point end)
         {
             if (linearGradient.Checked)
-            {
-                button4.Visible = true;
-                button4.CenterColor = secondcolor;
-                Invalidate();
-            }
+                return new LinearGradientBrush(Point.Empty, end, firstcolor, button4.CenterColor);
+            if (hatchbrushradio.Checked)
+                return new HatchBrush(hatchStyle, firstcolor, button4.CenterColor);
+            return new SolidBrush(firstcolor);
         }
 
-
-        private void hatchbrushradio_CheckedChanged(object sender, EventArgs e)
+        protected override void OnFormClosing(FormClosingEventArgs e)
         {
-            if (hatchbrushradio.Checked)            {
-                button4.Visible = true;
-                button4.CenterColor = secondcolor;
-                Invalidate();
-            }
+            base.OnFormClosing(e);
+            if (!e.Cancel && DialogResult == DialogResult.OK)
+                brush = CreateBrush(new Point(300, 300));
         }
 
-        private void button3_Click(object sender, EventArgs e)
+        private void Preview_Paint(object sender, PaintEventArgs e)
         {
-            ColorButton callingButton = (ColorButton)sender;
-            Point p = new Point(callingButton.Left, callingButton.Top + callingButton.Height);
-            p = PointToScreen(p);
-            ColorPaletteDialog clDlg = new ColorPaletteDialog(p.X, p.Y);
-            clDlg.ShowDialog();
-            if (clDlg.DialogResult == DialogResult.OK)
-            {
-                firstcolor = clDlg.Color;
-                callingButton.CenterColor = firstcolor;
-            }
-            Invalidate();
-            clDlg.Dispose();
+            using var preview = CreateBrush(new Point(panel1.ClientSize));
+            e.Graphics.FillRectangle(preview, panel1.ClientRectangle);
         }
 
-        private void button4_Click(object sender, EventArgs e)
+        private void Style_CheckedChanged(object sender, EventArgs e)
         {
-            ColorButton callingButton = (ColorButton)sender;
-            Point p = new Point(callingButton.Left, callingButton.Top + callingButton.Height);
-            p = PointToScreen(p);
-
-            ColorPaletteDialog clDlg = new ColorPaletteDialog(p.X, p.Y);
-
-            clDlg.ShowDialog();
-            if (clDlg.DialogResult == DialogResult.OK)
-            {
-                secondcolor = clDlg.Color;
-                callingButton.CenterColor = secondcolor;
-            }
-            Invalidate();
-            clDlg.Dispose();
+            button4.Visible = !solidbrushradio.Checked;
+            panel1.Invalidate();
         }
 
-        #endregion
-
+        private void Color_Click(object sender, EventArgs e)
+        {
+            ((ColorButton)sender).ChooseColor();
+            panel1.Invalidate();
+        }
     }
 }

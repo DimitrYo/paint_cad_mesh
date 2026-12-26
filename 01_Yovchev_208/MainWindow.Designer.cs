@@ -1,4 +1,4 @@
-﻿using System.Drawing;
+using System.Drawing;
 namespace _01_Yovchev_208
 {
     partial class MainWindow
@@ -16,6 +16,8 @@ namespace _01_Yovchev_208
         {
             if (disposing && (components != null))
             {
+                openFileDialog1?.Dispose();
+                saveFileDialog1?.Dispose();
                 components.Dispose();
             }
             base.Dispose(disposing);
@@ -56,8 +58,6 @@ namespace _01_Yovchev_208
             this.cylinderToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.sphereToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.helpToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.BottomToolStripPanel = new System.Windows.Forms.ToolStripPanel();
-            this.TopToolStripPanel = new System.Windows.Forms.ToolStripPanel();
             this.toolStrip1 = new System.Windows.Forms.ToolStrip();
             this.createToolStripButton = new System.Windows.Forms.ToolStripButton();
             this.openToolStripButton = new System.Windows.Forms.ToolStripButton();
@@ -73,21 +73,18 @@ namespace _01_Yovchev_208
             this.showhidegridStripButton1 = new System.Windows.Forms.ToolStripButton();
             this.deleteselected = new System.Windows.Forms.ToolStripButton();
             this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-            this.RightToolStripPanel = new System.Windows.Forms.ToolStripPanel();
-            this.LeftToolStripPanel = new System.Windows.Forms.ToolStripPanel();
-            this.ContentPanel = new System.Windows.Forms.ToolStripContentPanel();
             this.statusStrip1 = new System.Windows.Forms.StatusStrip();
             this.toolStripStatusLabel4 = new System.Windows.Forms.ToolStripStatusLabel();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.panelxy = new System.Windows.Forms.Panel();
+            this.panelxy = new DrawingPanel();
             this.contextmenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.contextmenudeleteselected = new System.Windows.Forms.ToolStripMenuItem();
             this.contextmenulinestyle = new System.Windows.Forms.ToolStripMenuItem();
             this.contextmenufillstyle = new System.Windows.Forms.ToolStripMenuItem();
             this.contextmenusizeoptions = new System.Windows.Forms.ToolStripMenuItem();
             this.contextmenubaskstyle = new System.Windows.Forms.ToolStripMenuItem();
-            this.panelyz = new System.Windows.Forms.Panel();
-            this.panelxz = new System.Windows.Forms.Panel();
+            this.panelyz = new DrawingPanel();
+            this.panelxz = new DrawingPanel();
             this.openFileDialog1 = new System.Windows.Forms.OpenFileDialog();
             this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.linecolocrbutton = new System.Windows.Forms.Button();
@@ -128,14 +125,12 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.createToolStripMenuItem, "createToolStripMenuItem");
             this.createToolStripMenuItem.Name = "createToolStripMenuItem";
             this.createToolStripMenuItem.Click += new System.EventHandler(this.createToolStripMenuItem_Click);
-            this.createToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // openToolStripMenuItem
             // 
             resources.ApplyResources(this.openToolStripMenuItem, "openToolStripMenuItem");
             this.openToolStripMenuItem.Name = "openToolStripMenuItem";
             this.openToolStripMenuItem.Click += new System.EventHandler(this.openToolStripMenuItem_Click);
-            this.openToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator
             // 
@@ -147,14 +142,12 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.saveToolStripMenuItem, "saveToolStripMenuItem");
             this.saveToolStripMenuItem.Name = "saveToolStripMenuItem";
             this.saveToolStripMenuItem.Click += new System.EventHandler(this.saveToolStripMenuItem_Click);
-            this.saveToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // saveasToolStripMenuItem
             // 
             resources.ApplyResources(this.saveasToolStripMenuItem, "saveasToolStripMenuItem");
             this.saveasToolStripMenuItem.Name = "saveasToolStripMenuItem";
             this.saveasToolStripMenuItem.Click += new System.EventHandler(this.saveToolStripMenuItem_Click);
-            this.saveasToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator2
             // 
@@ -166,7 +159,6 @@ namespace _01_Yovchev_208
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
             resources.ApplyResources(this.exitToolStripMenuItem, "exitToolStripMenuItem");
             this.exitToolStripMenuItem.Click += new System.EventHandler(this.exitToolStripMenuItem_Click);
-            this.exitToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // editToolStripMenuItem
             // 
@@ -177,21 +169,18 @@ namespace _01_Yovchev_208
             this.selectallToolStripMenuItem});
             this.editToolStripMenuItem.Name = "editToolStripMenuItem";
             resources.ApplyResources(this.editToolStripMenuItem, "editToolStripMenuItem");
-            this.editToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // zoonInToolStripMenuItem
             // 
             resources.ApplyResources(this.zoonInToolStripMenuItem, "zoonInToolStripMenuItem");
             this.zoonInToolStripMenuItem.Name = "zoonInToolStripMenuItem";
             this.zoonInToolStripMenuItem.Click += new System.EventHandler(this.zoonInToolStripMenuItem_Click);
-            this.zoonInToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // zoomOutToolStripMenuItem
             // 
             resources.ApplyResources(this.zoomOutToolStripMenuItem, "zoomOutToolStripMenuItem");
             this.zoomOutToolStripMenuItem.Name = "zoomOutToolStripMenuItem";
             this.zoomOutToolStripMenuItem.Click += new System.EventHandler(this.zoomOutToolStripMenuItem_Click);
-            this.zoomOutToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator4
             // 
@@ -203,7 +192,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.selectallToolStripMenuItem, "selectallToolStripMenuItem");
             this.selectallToolStripMenuItem.Name = "selectallToolStripMenuItem";
             this.selectallToolStripMenuItem.Click += new System.EventHandler(this.selectallToolStripMenuItem_Click);
-            this.selectallToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolsToolStripMenuItem
             // 
@@ -216,7 +204,6 @@ namespace _01_Yovchev_208
             this.showhideToolStripMenuItem});
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             resources.ApplyResources(this.toolsToolStripMenuItem, "toolsToolStripMenuItem");
-            this.toolsToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // lineToolStripMenuItem
             // 
@@ -224,7 +211,6 @@ namespace _01_Yovchev_208
             this.lineToolStripMenuItem.Name = "lineToolStripMenuItem";
             resources.ApplyResources(this.lineToolStripMenuItem, "lineToolStripMenuItem");
             this.lineToolStripMenuItem.Click += new System.EventHandler(this.lineToolStripMenuItem_Click);
-            this.lineToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // fillStyleToolStripMenuItem
             // 
@@ -232,7 +218,6 @@ namespace _01_Yovchev_208
             this.fillStyleToolStripMenuItem.Name = "fillStyleToolStripMenuItem";
             resources.ApplyResources(this.fillStyleToolStripMenuItem, "fillStyleToolStripMenuItem");
             this.fillStyleToolStripMenuItem.Click += new System.EventHandler(this.fillStyleToolStripMenuItem_Click);
-            this.fillStyleToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // backgroundStyleToolStripMenuItem
             // 
@@ -240,21 +225,18 @@ namespace _01_Yovchev_208
             this.backgroundStyleToolStripMenuItem.Name = "backgroundStyleToolStripMenuItem";
             resources.ApplyResources(this.backgroundStyleToolStripMenuItem, "backgroundStyleToolStripMenuItem");
             this.backgroundStyleToolStripMenuItem.Click += new System.EventHandler(this.backgroundStyleToolStripMenuItem_Click);
-            this.backgroundStyleToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // sizeOptions
             // 
             this.sizeOptions.Name = "sizeOptions";
             resources.ApplyResources(this.sizeOptions, "sizeOptions");
             this.sizeOptions.Click += new System.EventHandler(this.sizeOptions_Click);
-            this.sizeOptions.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // showhideToolStripMenuItem
             // 
             resources.ApplyResources(this.showhideToolStripMenuItem, "showhideToolStripMenuItem");
             this.showhideToolStripMenuItem.Name = "showhideToolStripMenuItem";
             this.showhideToolStripMenuItem.Click += new System.EventHandler(this.showhideToolStripMenuItem_Click);
-            this.showhideToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // figuresToolStripMenuItem
             // 
@@ -264,49 +246,30 @@ namespace _01_Yovchev_208
             this.sphereToolStripMenuItem});
             this.figuresToolStripMenuItem.Name = "figuresToolStripMenuItem";
             resources.ApplyResources(this.figuresToolStripMenuItem, "figuresToolStripMenuItem");
-            this.figuresToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // polygonToolStripMenuItem
             // 
             resources.ApplyResources(this.polygonToolStripMenuItem, "polygonToolStripMenuItem");
             this.polygonToolStripMenuItem.Name = "polygonToolStripMenuItem";
             this.polygonToolStripMenuItem.Click += new System.EventHandler(this.polygonStripButton1_Click);
-            this.polygonToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // cylinderToolStripMenuItem
             // 
             resources.ApplyResources(this.cylinderToolStripMenuItem, "cylinderToolStripMenuItem");
             this.cylinderToolStripMenuItem.Name = "cylinderToolStripMenuItem";
             this.cylinderToolStripMenuItem.Click += new System.EventHandler(this.cylindertoolStripButton_Click);
-            this.cylinderToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // sphereToolStripMenuItem
             // 
             resources.ApplyResources(this.sphereToolStripMenuItem, "sphereToolStripMenuItem");
             this.sphereToolStripMenuItem.Name = "sphereToolStripMenuItem";
             this.sphereToolStripMenuItem.Click += new System.EventHandler(this.spheretoolStripButton_Click);
-            this.sphereToolStripMenuItem.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // helpToolStripMenuItem
             // 
             this.helpToolStripMenuItem.Name = "helpToolStripMenuItem";
             resources.ApplyResources(this.helpToolStripMenuItem, "helpToolStripMenuItem");
             this.helpToolStripMenuItem.Click += new System.EventHandler(this.helpToolStripMenuItem_Click);
-            this.helpToolStripMenuItem.MouseHover += new System.EventHandler(this.helpToolStripMenuItem_MouseHover);
-            // 
-            // BottomToolStripPanel
-            // 
-            resources.ApplyResources(this.BottomToolStripPanel, "BottomToolStripPanel");
-            this.BottomToolStripPanel.Name = "BottomToolStripPanel";
-            this.BottomToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.BottomToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            // 
-            // TopToolStripPanel
-            // 
-            resources.ApplyResources(this.TopToolStripPanel, "TopToolStripPanel");
-            this.TopToolStripPanel.Name = "TopToolStripPanel";
-            this.TopToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.TopToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
             // 
             // toolStrip1
             // 
@@ -336,7 +299,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.createToolStripButton, "createToolStripButton");
             this.createToolStripButton.Name = "createToolStripButton";
             this.createToolStripButton.Click += new System.EventHandler(this.createToolStripMenuItem_Click);
-            this.createToolStripButton.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // openToolStripButton
             // 
@@ -344,7 +306,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.openToolStripButton, "openToolStripButton");
             this.openToolStripButton.Name = "openToolStripButton";
             this.openToolStripButton.Click += new System.EventHandler(this.openToolStripMenuItem_Click);
-            this.openToolStripButton.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // saveToolStripButton
             // 
@@ -352,7 +313,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.saveToolStripButton, "saveToolStripButton");
             this.saveToolStripButton.Name = "saveToolStripButton";
             this.saveToolStripButton.Click += new System.EventHandler(this.saveToolStripMenuItem_Click);
-            this.saveToolStripButton.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator6
             // 
@@ -365,7 +325,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.selectStripButton2, "selectStripButton2");
             this.selectStripButton2.Name = "selectStripButton2";
             this.selectStripButton2.Click += new System.EventHandler(this.selectStripButton2_Click);
-            this.selectStripButton2.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // polygonStripButton1
             // 
@@ -373,7 +332,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.polygonStripButton1, "polygonStripButton1");
             this.polygonStripButton1.Name = "polygonStripButton1";
             this.polygonStripButton1.Click += new System.EventHandler(this.polygonStripButton1_Click);
-            this.polygonStripButton1.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // cylindertoolStripButton
             // 
@@ -381,7 +339,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.cylindertoolStripButton, "cylindertoolStripButton");
             this.cylindertoolStripButton.Name = "cylindertoolStripButton";
             this.cylindertoolStripButton.Click += new System.EventHandler(this.cylindertoolStripButton_Click);
-            this.cylindertoolStripButton.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // spheretoolStripButton
             // 
@@ -389,7 +346,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.spheretoolStripButton, "spheretoolStripButton");
             this.spheretoolStripButton.Name = "spheretoolStripButton";
             this.spheretoolStripButton.Click += new System.EventHandler(this.spheretoolStripButton_Click);
-            this.spheretoolStripButton.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator1
             // 
@@ -402,7 +358,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.zoominStripButton1, "zoominStripButton1");
             this.zoominStripButton1.Name = "zoominStripButton1";
             this.zoominStripButton1.Click += new System.EventHandler(this.zoonInToolStripMenuItem_Click);
-            this.zoominStripButton1.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // zoomoutStripButton2
             // 
@@ -410,7 +365,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.zoomoutStripButton2, "zoomoutStripButton2");
             this.zoomoutStripButton2.Name = "zoomoutStripButton2";
             this.zoomoutStripButton2.Click += new System.EventHandler(this.zoomOutToolStripMenuItem_Click);
-            this.zoomoutStripButton2.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // showhidegridStripButton1
             // 
@@ -418,7 +372,6 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.showhidegridStripButton1, "showhidegridStripButton1");
             this.showhidegridStripButton1.Name = "showhidegridStripButton1";
             this.showhidegridStripButton1.Click += new System.EventHandler(this.showhideToolStripMenuItem_Click);
-            this.showhidegridStripButton1.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // deleteselected
             // 
@@ -426,30 +379,11 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.deleteselected, "deleteselected");
             this.deleteselected.Name = "deleteselected";
             this.deleteselected.Click += new System.EventHandler(this.deleteselected_Click);
-            this.deleteselected.MouseHover += new System.EventHandler(this.createToolStripMenuItem_MouseHover);
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
             resources.ApplyResources(this.toolStripSeparator3, "toolStripSeparator3");
-            // 
-            // RightToolStripPanel
-            // 
-            resources.ApplyResources(this.RightToolStripPanel, "RightToolStripPanel");
-            this.RightToolStripPanel.Name = "RightToolStripPanel";
-            this.RightToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.RightToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            // 
-            // LeftToolStripPanel
-            // 
-            resources.ApplyResources(this.LeftToolStripPanel, "LeftToolStripPanel");
-            this.LeftToolStripPanel.Name = "LeftToolStripPanel";
-            this.LeftToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
-            this.LeftToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
-            // 
-            // ContentPanel
-            // 
-            resources.ApplyResources(this.ContentPanel, "ContentPanel");
             // 
             // statusStrip1
             // 
@@ -486,13 +420,10 @@ namespace _01_Yovchev_208
             this.panelxy.Cursor = System.Windows.Forms.Cursors.Arrow;
             resources.ApplyResources(this.panelxy, "panelxy");
             this.panelxy.Name = "panelxy";
-            this.panelxy.Paint += new System.Windows.Forms.PaintEventHandler(this.panelxy_Paint);
-            this.panelxy.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelxy_MouseClick);
-            this.panelxy.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.panelxy_MouseDoubleClick);
-            this.panelxy.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelxy_MouseDown);
-            this.panelxy.MouseLeave += new System.EventHandler(this.panelxy_MouseLeave);
-            this.panelxy.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panelxy_MouseMove);
-            this.panelxy.MouseUp += new System.Windows.Forms.MouseEventHandler(this.panelxy_MouseUp);
+            this.panelxy.Paint += new System.Windows.Forms.PaintEventHandler(this.Canvas_Paint);
+            this.panelxy.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseDown);
+            this.panelxy.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseMove);
+            this.panelxy.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseUp);
             // 
             // contextmenu
             // 
@@ -504,7 +435,6 @@ namespace _01_Yovchev_208
             this.contextmenubaskstyle});
             this.contextmenu.Name = "contextMenuStrip2";
             resources.ApplyResources(this.contextmenu, "contextmenu");
-            this.contextmenu.Click += new System.EventHandler(this.contextmenu_Click);
             // 
             // contextmenudeleteselected
             // 
@@ -548,13 +478,10 @@ namespace _01_Yovchev_208
             this.panelyz.ContextMenuStrip = this.contextmenu;
             this.panelyz.Cursor = System.Windows.Forms.Cursors.Arrow;
             this.panelyz.Name = "panelyz";
-            this.panelyz.Paint += new System.Windows.Forms.PaintEventHandler(this.panelyz_Paint);
-            this.panelyz.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelyz_MouseClick);
-            this.panelyz.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.panelyz_MouseDoubleClick);
-            this.panelyz.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelyz_MouseDown);
-            this.panelyz.MouseLeave += new System.EventHandler(this.panelyz_MouseLeave);
-            this.panelyz.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panelyz_MouseMove);
-            this.panelyz.MouseUp += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseUp);
+            this.panelyz.Paint += new System.Windows.Forms.PaintEventHandler(this.Canvas_Paint);
+            this.panelyz.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseDown);
+            this.panelyz.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseMove);
+            this.panelyz.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseUp);
             // 
             // panelxz
             // 
@@ -564,29 +491,20 @@ namespace _01_Yovchev_208
             this.panelxz.Cursor = System.Windows.Forms.Cursors.Arrow;
             resources.ApplyResources(this.panelxz, "panelxz");
             this.panelxz.Name = "panelxz";
-            this.panelxz.Paint += new System.Windows.Forms.PaintEventHandler(this.panelxz_Paint);
-            this.panelxz.MouseClick += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseClick);
-            this.panelxz.MouseDoubleClick += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseDoubleClick);
-            this.panelxz.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseDown);
-            this.panelxz.MouseLeave += new System.EventHandler(this.panelxz_MouseLeave);
-            this.panelxz.MouseHover += new System.EventHandler(this.panelxz_MouseHover);
-            this.panelxz.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseMove);
-            this.panelxz.MouseUp += new System.Windows.Forms.MouseEventHandler(this.panelxz_MouseUp);
+            this.panelxz.Paint += new System.Windows.Forms.PaintEventHandler(this.Canvas_Paint);
+            this.panelxz.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseDown);
+            this.panelxz.MouseMove += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseMove);
+            this.panelxz.MouseUp += new System.Windows.Forms.MouseEventHandler(this.Canvas_MouseUp);
             // 
             // openFileDialog1
             // 
-            this.openFileDialog1.DefaultExt = "*.my3d";
-            this.openFileDialog1.FileName = "openFileDialog1";
+            this.openFileDialog1.DefaultExt = "my3d";
             resources.ApplyResources(this.openFileDialog1, "openFileDialog1");
-            this.openFileDialog1.FilterIndex = 0;
-            this.openFileDialog1.FileOk += new System.ComponentModel.CancelEventHandler(this.openFileDialog1_FileOk);
             // 
             // saveFileDialog1
             // 
-            this.saveFileDialog1.DefaultExt = "*.my3d";
-            this.saveFileDialog1.FileName = "Unitted1.my3d";
+            this.saveFileDialog1.DefaultExt = "my3d";
             resources.ApplyResources(this.saveFileDialog1, "saveFileDialog1");
-            this.saveFileDialog1.FileOk += new System.ComponentModel.CancelEventHandler(this.saveFileDialog1_FileOk);
             // 
             // linecolocrbutton
             // 
@@ -596,8 +514,7 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.linecolocrbutton, "linecolocrbutton");
             this.linecolocrbutton.Name = "linecolocrbutton";
             this.linecolocrbutton.UseVisualStyleBackColor = false;
-            this.linecolocrbutton.Click += new System.EventHandler(this.linecolocrbutton_Click);
-            this.linecolocrbutton.MouseHover += new System.EventHandler(this.linecolocrbutton_MouseHover);
+            this.linecolocrbutton.Click += new System.EventHandler(this.colorbutton_Click);
             // 
             // fillcolorbutton
             // 
@@ -607,29 +524,23 @@ namespace _01_Yovchev_208
             resources.ApplyResources(this.fillcolorbutton, "fillcolorbutton");
             this.fillcolorbutton.Name = "fillcolorbutton";
             this.fillcolorbutton.UseVisualStyleBackColor = false;
-            this.fillcolorbutton.Click += new System.EventHandler(this.fillcolorbutton_Click);
-            this.fillcolorbutton.MouseHover += new System.EventHandler(this.fillcolorbutton_MouseHover);
+            this.fillcolorbutton.Click += new System.EventHandler(this.colorbutton_Click);
             // 
             // MainWindow
             // 
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
+            this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
             resources.ApplyResources(this, "$this");
             this.BackColor = System.Drawing.SystemColors.ControlLight;
-            this.Controls.Add(this.linecolocrbutton);
-            this.Controls.Add(this.fillcolorbutton);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.toolStrip1);
             this.Controls.Add(this.menuStrip1);
             this.Cursor = System.Windows.Forms.Cursors.Arrow;
             this.DoubleBuffered = true;
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
-            this.MaximizeBox = false;
-            this.MinimizeBox = false;
             this.Name = "MainWindow";
             this.SizeGripStyle = System.Windows.Forms.SizeGripStyle.Show;
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.MainWindow_FormClosing);
-            this.Load += new System.EventHandler(this.MainWindow_Load);
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
             this.toolStrip1.ResumeLayout(false);
@@ -685,46 +596,15 @@ namespace _01_Yovchev_208
         private System.Windows.Forms.ToolStripButton deleteselected;
         private System.Windows.Forms.ToolStripMenuItem showhideToolStripMenuItem;
         private System.Windows.Forms.ToolStripButton selectStripButton2;
-        private System.Collections.Generic.List<Point3D> linepoints;
         private System.Windows.Forms.ToolStripButton showhidegridStripButton1;
         private System.Windows.Forms.ToolStripButton zoominStripButton1;
         private System.Windows.Forms.ToolStripButton zoomoutStripButton2;
         private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private System.Windows.Forms.SaveFileDialog saveFileDialog1;
-        private bool showhidegrid;
-        private bool isDragging;
-        private bool isResizing;
-        private bool documentischanged;
-        private bool lockgrid;
-     //   private bool zoomischanged;
-        private int gridsize;
-        private bool linestartdraw;
-        private System.Drawing.Point startdraw;
-        private System.Drawing.Point enddraw;
-        private Bitmap xz, yz, xy, bufxz, bufyz, bufxy;
-        private Graphics xzpanel,yzpanel,xypanel;
-        private byte shapedraw = 1;
-        private System.Collections.ArrayList shapes;
-        private string filename;
-        private Brush fontbrush;
-        private Brush fillbrush;
-        private Pen linepen;
-        private Point3D DragP;
-        private int pointselectednumber;
-        private bool selectshape;
-        private int selectshapeindex;
         private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
         private System.Windows.Forms.Button linecolocrbutton;
-        private System.Windows.Forms.ToolStripPanel BottomToolStripPanel;
-        private System.Windows.Forms.ToolStripPanel TopToolStripPanel;
-        private System.Windows.Forms.ToolStripPanel RightToolStripPanel;
-        private System.Windows.Forms.ToolStripPanel LeftToolStripPanel;
-        private System.Windows.Forms.ToolStripContentPanel ContentPanel;
         private System.Windows.Forms.Panel panelyz;
         private System.Windows.Forms.Button fillcolorbutton;
-        private bool contextmenuclicked;
-        public Point3D resizepoint1,resizepoint2;
-        private Point3D rezpol;
         private System.Windows.Forms.ContextMenuStrip contextmenu;
         private System.Windows.Forms.ToolStripMenuItem contextmenulinestyle;
         private System.Windows.Forms.ToolStripMenuItem contextmenufillstyle;
@@ -734,4 +614,3 @@ namespace _01_Yovchev_208
         private System.Windows.Forms.ToolStripMenuItem contextmenudeleteselected;
     }
 }
-

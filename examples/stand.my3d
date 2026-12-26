@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "background": {
+    "argb": -394244
+  },
+  "shapes": [
+    {
+      "$type": "cylinder",
+      "center": {
+        "x": 130,
+        "y": 130,
+        "z": 235
+      },
+      "radius": 82,
+      "height": 37,
+      "line": {
+        "argb": -14666673,
+        "width": 2,
+        "dash": 0
+      },
+      "paint": {
+        "argb": -2953484
+      }
+    },
+    {
+      "$type": "cylinder",
+      "center": {
+        "x": 130,
+        "y": 130,
+        "z": 198
+      },
+      "radius": 27,
+      "height": 89,
+      "line": {
+        "argb": -14666673,
+        "width": 2,
+        "dash": 0
+      },
+      "paint": {
+        "argb": -2953484,
+        "kind": 1,
+        "secondArgb": -13595490
+      }
+    },
+    {
+      "$type": "sphere",
+      "center": {
+        "x": 130,
+        "y": 130,
+        "z": 76
+      },
+      "radius": 37,
+      "line": {
+        "argb": -14666673,
+        "width": 2,
+        "dash": 0
+      },
+      "paint": {
+        "argb": -1867465
+      }
+    },
+    {
+      "$type": "polyline",
+      "points": [
+        {
+          "x": 26,
+          "y": 26,
+          "z": 235
+        },
+        {
+          "x": 26,
+          "y": 26,
+          "z": 29
+        },
+        {
+          "x": 245,
+          "y": 245,
+          "z": 29
+        }
+      ],
+      "line": {
+        "argb": -13595490,
+        "width": 1,
+        "dash": 1
+      },
+      "paint": {
+        "argb": -13595490
+      }
+    }
+  ]
+}
