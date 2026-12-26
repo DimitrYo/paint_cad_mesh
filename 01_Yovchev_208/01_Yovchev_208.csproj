@@ -15,5 +15,6 @@
     <InternalsVisibleTo Include="PaintCadMesh.Tests" />
     <None Include="..\LICENSE;..\LICENSE-APACHE;..\README.md" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\examples\stand.my3d" Link="examples\stand.my3d" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\docs\screenshots\*.png" Link="docs\screenshots\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -2,6 +2,10 @@
 
 Paint CAD Mesh is a Windows Forms editor for drawing polylines, cylinders and spheres in three linked views. Draw a cylinder in **XZ** and you’ll see its side in **YZ** and circular base in **XY**. Editing any view changes the same drawing.
 
+| Original sample | After moving the sphere in YZ |
+| :---: | :---: |
+| ![The orange sphere sits on a blue stand in the XZ, YZ and XY views.](docs/screenshots/stand.png) | ![The grid is visible and the selected sphere has moved right in YZ and down in XY. Its X coordinate is unchanged.](docs/screenshots/move-sphere.png) |
+
 ## Run on Windows
 
 Install the [Windows x64 .NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) to build from source. From the repository root, run these commands in PowerShell.
@@ -19,6 +23,12 @@ For a published copy, install the .NET 11 **Desktop Runtime** for Windows, keep 
 2. Click the arrow on the toolbar, then drag the orange sphere in **YZ**. Watch the Y and Z coordinates change in the other views while X stays fixed.
 3. Right-click the sphere and choose **Size Options**. Enter exact center coordinates and a radius. For cylinders, Z is the base coordinate and height extends upward from the base.
 4. Choose **File → Save As** to keep a separate copy.
+
+To inspect the stand itself, select the narrow cylinder under the sphere. Open **Size Options** or **Fill Style** from its right-click menu. Press **Ctrl+G** to set grid spacing and snapping.
+
+| Cylinder dimensions | Gradient fill | Grid settings |
+| :---: | :---: | :---: |
+| ![Size Options with radius 27 and height 89.](docs/screenshots/size-options.png) | ![Fill Style showing the cylinder's light blue to teal gradient.](docs/screenshots/fill-style.png) | ![Grid Settings with a spacing of 20 and snapping enabled.](docs/screenshots/grid-settings.png) |
 
 ## Drawing and editing
 
@@ -45,17 +55,17 @@ The editor can import binary `.my3d` files from the .NET Framework edition. It r
 
 Drawings are limited to 16 MiB, 10,000 shapes and 100,000 polyline vertices in total. Coordinates range from −100,000 to 100,000. Radii and heights range from 1 to 100,000. Zoom, grid settings and selections are temporary.
 
-## Test and publish
+## Build, test and publish locally
 
 The regression suite is a Windows console application. It exercises geometry, file handling, legacy import, dialogs and WinForms mouse and paint events. It returns a nonzero exit code on failure.
 
+From the source directory, run `check.ps1` in PowerShell to build in Release mode with warnings treated as errors and run the regression suite.
+
 ```powershell
-dotnet build -c Release -warnaserror
-dotnet run --project tests -c Release --no-build
-dotnet publish 01_Yovchev_208 -c Release --self-contained false
+.\check.ps1
 ```
 
-The published app is in `01_Yovchev_208\bin\Release\net11.0-windows\publish\`. The [Windows workflow](.github/workflows/windows.yml) builds and runs the suite on pushes and pull requests.
+Use `.\check.ps1 -Publish` to also create a local build in `01_Yovchev_208\bin\Release\net11.0-windows\publish\` after the checks pass. The script does not upload files or deploy the app.
 
 ## License
 
